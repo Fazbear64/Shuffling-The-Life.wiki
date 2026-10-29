@@ -69,11 +69,11 @@ classDiagram
     }
 
     Partida "1" --> "1" Jugador : gestiona
-    Jugador "1" --> "0..1" Arma : equipa
+    Jugador "1" --> "0..2" Arma : equipa
     Jugador "0..*" --> "0..*" CartaTarot : aplica efectos de
     Tragaperras "1" --> "1..*" Arma : otorga aleatoriamente
-    Tienda "1" --> "0..*" CartaMejora : ofrece (Balatro)
-    Tienda "1" --> "0..*" CartaTarot : ofrece consumibles
+    Tienda "1" --> "0..*" CartaMejora : ofrece
+    Tienda "1" --> "0..*" CartaTarot : ofrece
     Partida "1" --> "1" Tragaperras : activa cada 3 rondas
     Partida "1" --> "1" Tienda : abre tras 3 tragaperras
     Partida "1" --> "1" Enemigo : genera oleadas y jefes
