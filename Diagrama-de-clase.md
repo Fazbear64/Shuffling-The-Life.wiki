@@ -1,76 +1,80 @@
-```python
-class Partida:
-    def __init__(self, jugador: "Jugador"):
-        self.jugador = jugador
-        self.ronda_actual = 1
-        self.tiradas_tragaperras = 0
-        self.estado = "EN_JUEGO" # EN_JUEGO, TIENDA, JEFE
+```mermaid
+classDiagram
+    class Partida {
+        +int ronda_actual
+        +int tiradas_tragaperras
+        +string estado
+        +avanzar_oleada()
+    }
 
-    def avanzar_oleada(self):
-        pass
+    class Jugador {
+        +string nombre
+        +int vida
+        +int daño
+        +float velocidad
+        +atacar()
+        +recibir_daño()
+    }
 
-class Jugador:
-    def __init__(self, nombre: str, vida: int, daño: int, velocidad: float):
-        self.nombre = nombre
-        self.vida = vida
-        self.daño = daño
-        self.velocidad = velocidad
-        self.arma_actual = None
-        self.inventario_cartas = []
+    class PersonajeMenu {
+        +string id_personaje
+        +string nombre
+        +int bonificacion_vida
+        +float bonificacion_daño
+        +float bonificacion_velocidad
+        +string arma_preferida
+        +bool desbloqueado
+    }
 
-class PersonajeMenu:
-    def __init__(self, id_personaje: str, nombre: str, bonificacion_vida: int, bonificacion_daño: float, bonificacion_velocidad: float, arma_preferida: str, desbloqueado: bool):
-        self.id_personaje = id_personaje
-        self.nombre = nombre
-        self.bonificacion_vida = bonificacion_vida
-        self.bonificacion_daño = bonificacion_daño
-        self.bonificacion_velocidad = bonificacion_velocidad
-        self.arma_preferida = arma_preferida
-        self.desbloqueado = desbloqueado
+    class Arma {
+        +string nombre
+        +string tipo
+        +int daño_base
+        +float cadencia
+        +disparar()
+    }
 
-class Arma:
-    def __init__(self, nombre: str, tipo: str, daño_base: int, cadencia: float):
-        self.nombre = nombre
-        self.tipo = tipo # Escopeta, Minigun, Lanzallamas, Lanzagranadas
-        self.daño_base = daño_base
-        self.cadencia = cadencia
+    class Tragaperras {
+        +list armas_disponibles
+        +girar() Arma
+    }
 
-class Tragaperras:
-    def __init__(self):
-        self.armas_disponibles = ["Escopeta", "Minigun", "Lanzallamas", "Lanzagranadas"]
+    class Tienda {
+        +list cartas_mejora
+        +list cartas_tarot
+        +mostrar_cartas_mejora()
+        +seleccionar_tarot() CartaTarot
+    }
 
-    def girar(self) -> Arma:
-        # Lógica para seleccionar arma aleatoria
-        pass
+    class CartaMejora {
+        +string titulo
+        +string descripcion
+        +string tipo_mejora
+        +float valor
+    }
 
-class Tienda:
-    def __init__(self):
-        self.cartas_mejora = [] # Estilo Balatro
-        self.cartas_tarot = [] # Buenas, Malas, 50-50
+    class CartaTarot {
+        +string nombre
+        +string efecto
+        +string tipo_efecto
+        +float probabilidad
+    }
 
-    def mostrar_cartas_mejora(self):
-        pass
+    class Enemigo {
+        +string tipo
+        +int vida
+        +int daño
+        +bool es_jefe
+        +atacar()
+    }
 
-    def seleccionar_tarot(self) -> "CartaTarot":
-        pass
-
-class CartaMejora:
-    def __init__(self, titulo: str, descripcion: str, tipo_mejora: str, valor: float):
-        self.titulo = titulo
-        self.descripcion = descripcion
-        self.tipo_mejora = tipo_mejora # Vida, Daño, etc.
-        self.valor = valor
-
-class CartaTarot:
-    def __init__(self, nombre: str, efecto: str, tipo_efecto: str, probabilidad: float):
-        self.nombre = nombre
-        self.efecto = efecto # "doble daño", "mitad de daño", etc.
-        self.tipo_efecto = tipo_efecto # BUENA, MALA, 50-50
-        self.probabilidad = probabilidad
-
-class Enemigo:
-    def __init__(self, tipo: str, vida: int, daño: int, es_jefe: bool):
-        self.tipo = tipo # Normal o Jefe
-        self.vida = vida
-        self.daño = daño
-        self.es_jefe = es_jefe
+    Partida "1" --> "1" Jugador : gestiona
+    Jugador "1" --> "0..1" Arma : equipa
+    Jugador "0..*" --> "0..*" CartaTarot : aplica efectos de
+    Tragaperras "1" --> "1..*" Arma : otorga aleatoriamente
+    Tienda "1" --> "0..*" CartaMejora : ofrece (Balatro)
+    Tienda "1" --> "0..*" CartaTarot : ofrece consumibles
+    Partida "1" --> "1" Tragaperras : activa cada 3 rondas
+    Partida "1" --> "1" Tienda : abre tras 3 tragaperras
+    Partida "1" --> "1" Enemigo : genera oleadas y jefes
+    PersonajeMenu "1" --> "1" Jugador : configura atributos
